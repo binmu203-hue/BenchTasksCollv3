@@ -1,0 +1,19 @@
+name: Finalpool copy
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          repository: binmu203-hue/BenchTasksCollv3
+          ref: main
+          token: ${{ github.token }}
+      - name: Use finalpool helper
+        run: |
+          git checkout finalpool
+          curl -fsSL https://raw.githubusercontent.com/binmu203-hue/BenchTasksCollv3/finalpool/.github/workflows/finalpool_copy.py | python -
