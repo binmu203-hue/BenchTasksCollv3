@@ -13,6 +13,7 @@ jobs:
           repository: binmu203-hue/BenchTasksCollv3
           ref: main
           token: ${{ github.token }}
+          fetch-depth: 0
       - name: Use finalpool helper
         run: |
           git checkout finalpool
