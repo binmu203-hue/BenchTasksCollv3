@@ -14,7 +14,9 @@ jobs:
           ref: main
           token: ${{ github.token }}
           fetch-depth: 0
-      - name: Use finalpool helper
+      - name: Reset and populate finalpool
         run: |
-          git checkout finalpool
-          curl -fsSL https://raw.githubusercontent.com/binmu203-hue/BenchTasksCollv3/finalpool/.github/workflows/finalpool_copy.py | python -
+          curl -fsSL https://raw.githubusercontent.com/binmu203-hue/BenchTasksCollv3/finalpool/.github/workflows/finalpool_copy.py -o /tmp/finalpool_copy.py
+          git push --force origin 6ac0348555050a99bcf4f08ff8bf920616482289:finalpool
+          git checkout -B finalpool 6ac0348555050a99bcf4f08ff8bf920616482289
+          python /tmp/finalpool_copy.py
